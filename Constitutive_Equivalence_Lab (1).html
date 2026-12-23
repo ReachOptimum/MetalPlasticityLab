@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Constitutive Equivalence Lab | ReachOptimum</title>
+<style>
+:root{--ink:#172b3a;--sub:#546675;--nav:#102d3e;--accent:#007d84;--orange:#be6335;--line:#dce4e8;--bg:#eef3f6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}header{background:var(--nav);color:white;padding:25px max(24px,calc((100vw - 1500px)/2));display:flex;justify-content:space-between;align-items:center;gap:24px}header h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.7px;margin:2px 0 7px}header p{margin:0;color:#c1d9e3;font-size:14px}.brand{font-size:14px;letter-spacing:.8px;font-weight:650;color:#9bd9d5;text-transform:uppercase}.headerlink{color:white;border:1px solid #6b8a96;border-radius:8px;padding:9px 14px;text-decoration:none;white-space:nowrap;font-size:14px}
+main{max-width:1500px;margin:0 auto;padding:24px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}.sidebar{display:grid;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:19px;box-shadow:0 2px 6px #16344806}h2,h3{line-height:1.25;margin:0 0 12px;letter-spacing:-.25px}h2{font-size:20px}h3{font-size:17px}p{margin:8px 0}.muted{color:var(--sub);font-size:14px}.field{display:block;margin:14px 0}.field label,.field>span{display:block;font-size:14px;font-weight:640;margin-bottom:5px}.field-row{display:flex;align-items:center;justify-content:space-between;gap:10px}input[type=number],select{border:1px solid #b9c9d1;border-radius:6px;padding:8px;color:var(--ink);background:white;min-width:0;width:100%}input[type=range]{width:100%;accent-color:var(--accent);margin:7px 0}input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;flex-shrink:0}.check{display:flex;align-items:flex-start;gap:8px;font-size:14px;margin:13px 0}.button{border:1px solid #9db4be;color:var(--ink);padding:9px 13px;border-radius:7px;background:white;font-size:14px;font-weight:600}.button:hover{background:#e5f1f3}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#00666d}.buttons{display:flex;gap:8px;flex-wrap:wrap}.wide{width:100%;margin-top:8px}.dashboard{display:grid;gap:16px;min-width:0}.overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.metric{background:white;border:1px solid var(--line);border-radius:11px;padding:14px 16px}.metric small{display:block;color:var(--sub);font-size:13px}.metric strong{display:block;letter-spacing:-.5px;font-size:clamp(19px,2.1vw,28px);font-variant-numeric:tabular-nums;margin:4px 0}.metric .delta{font-size:13px;color:var(--accent)}.status{border:1px solid #a9d8d1;background:#e8f7f3;color:#155f56;border-radius:9px;padding:12px 15px;font-size:14px;font-weight:600}.status.warn{background:#fff3e5;border-color:#e4b489;color:#8f441c}.status.error{background:#fff0ed;border-color:#dfa9a0;color:#923727}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chartcard{min-width:0}.charttop{display:flex;justify-content:space-between;align-items:start;gap:8px}.charttop h2{margin-bottom:3px}.charttop .button{padding:5px 9px;font-size:12px}.charttop select{max-width:180px;font-size:13px;padding:5px}.canvas{width:100%;height:280px;display:block;margin-top:8px}.legend{display:flex;gap:16px;color:var(--sub);font-size:13px;flex-wrap:wrap;margin-top:8px}.legend span::before{content:"";display:inline-block;width:22px;border-top:3px solid var(--accent);vertical-align:middle;margin-right:6px}.legend .star::before{border-top:3px dashed var(--orange)}.tablewrap{overflow:auto;max-height:350px}.paramtable{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.paramtable th,.paramtable td{padding:7px 6px;text-align:right;border-bottom:1px solid #edf1f3}.paramtable th:first-child,.paramtable td:first-child{text-align:left}.paramtable th{color:var(--sub);font-size:13px;background:#fff;position:sticky;top:0}.paramtable input{width:100%;max-width:106px;padding:4px 6px;font-size:14px;text-align:right}.paramtable tr.group td{background:#f1f5f7;text-align:left!important;font-weight:650;font-size:12px;color:#426070;text-transform:uppercase;letter-spacing:.4px}.table-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.formula{font-family:Georgia,serif;font-size:17px;padding:10px 0;color:#1c505b}.notes{font-size:14px;color:var(--sub)}footer{max-width:1500px;margin:auto;padding:0 24px 24px;color:var(--sub);font-size:13px}a{color:var(--accent)}output{font-variant-numeric:tabular-nums;font-weight:650;color:var(--accent)}.smallnum{width:100px!important}.help{font-size:13px;color:var(--sub)}.tag{display:inline-block;font-size:12px;font-weight:650;color:#447384;background:#e9f1f4;border-radius:5px;padding:3px 7px}.tablelabel{white-space:nowrap}
+@media(max-width:1050px){main{grid-template-columns:300px minmax(0,1fr);padding:16px;gap:14px}.charts{grid-template-columns:1fr}.overview{gap:7px}.metric{padding:10px}.canvas{height:300px}}
+@media(max-width:720px){header{padding:20px;align-items:start;flex-direction:column;gap:12px}main{display:block;padding:12px}.sidebar{margin-bottom:16px}.overview{grid-template-columns:1fr 1fr}.overview .metric:last-child{grid-column:span 2}.card{padding:15px}.canvas{height:260px}}
+.author-footer{text-align:center;border-top:1px solid #cbd8de;padding:26px 12px 20px;margin-top:8px}.author-name{font-size:19px;color:var(--ink)}.author-affiliation{font-size:16px;margin-top:4px}.author-version{font-size:15px;margin-top:20px}.author-note{font-size:13px;margin-top:3px}.paper-reference{max-width:900px;margin:6px auto 0;text-align:center;line-height:1.55}.author-affiliation a{text-decoration:none}.author-affiliation a:hover{text-decoration:underline}
+.direction-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.direction-plot{min-width:0}.direction-plot .canvas{height:245px}.direction-plot h3{margin:0 0 3px}.direction-plot .charttop .muted{font-size:13px}.directional .table-top{margin-bottom:15px}.direction-plot:not(:last-child){border-right:1px solid var(--line);padding-right:12px}@media(max-width:1250px){.direction-charts{grid-template-columns:1fr 1fr}.direction-plot:not(:last-child){border:0;padding:0}}@media(max-width:850px){.direction-charts{grid-template-columns:1fr}}
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;background:#e9f0f3;border:1px solid #d6e1e6;border-radius:8px;padding:3px;gap:3px}.mode-button{border:0;border-radius:5px;padding:9px 5px;background:transparent;color:var(--sub);font-weight:620;font-size:13px;line-height:1.35}.mode-button.active{background:white;color:var(--accent);box-shadow:0 1px 3px #102d3e16}.model-summary{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#f6f9fa;font-size:13px}.model-summary div{display:grid;grid-template-columns:1fr auto;gap:10px;padding:5px 0;align-items:center}.model-summary span{color:var(--sub)}.model-summary strong{text-align:right;font-size:13px}.model-source{margin-top:13px;font-size:13px}.seed-label{font-size:14px;font-weight:650;margin-bottom:8px}.model-seeds{border:1px solid #cfe0e5;border-radius:8px;padding:12px;background:#f6fafa}.model-seeds .buttons{display:grid;grid-template-columns:1fr 1fr}.model-seeds .help{margin-bottom:0}.control-divider{height:1px;background:var(--line);margin:18px 0}.model-seeds button{font-size:14px}.model-seeds button:hover{border-color:var(--accent)}[hidden]{display:none!important}
+
+.locus-card{grid-column:1/-1}.locus-card .canvas{height:360px}.locus-card.mode3d .canvas{height:480px;touch-action:none;cursor:grab}.locus-card.mode3d .canvas:active{cursor:grabbing}.locus-card .canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.locus-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:12px 0 2px}.locus-controls label{font-size:13px;font-weight:600;display:block;margin-bottom:3px}.locus-controls select{width:auto;max-width:100%;padding:6px 9px;font-size:14px}.locus-controls .field{margin:0}.locus-controls .button{padding:7px 10px}.locus-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.locus-tools .help{margin:0}.locus-controls .mode-switch{min-width:132px}.locus-controls .mode-button{padding:8px 10px}.locus-legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}@media(max-width:720px){.locus-card.mode3d .canvas{height:365px}.locus-card .canvas{height:300px}.locus-controls{gap:9px}}
+.axis-selects{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.axis-selects select{min-width:76px;font-weight:600}.axis-selects select option:disabled{color:#98a7af}
+.diagnostic-card{padding:16px 19px}.diagnostic-card h2{margin-bottom:2px}.diagnostic-card .table-top{margin-bottom:8px}.diagnostic-result{margin:8px 0;padding:9px 12px;border-radius:7px;border:1px solid var(--line);font-size:13px;background:#f6fafb}.diagnostic-result.bad{background:#fff0ed;border-color:#dfa9a0;color:#923727}.diagnostic-result.caution{background:#fff3e5;border-color:#e4b489;color:#8f441c}.diagnostic-result ul{padding-left:19px;margin:6px 0 2px}.diagnostic-result li{margin:4px 0}.diagnostic-result strong{font-size:14px}
+</style></head>
+<body>
+<header><div><div class="brand">ReachOptimum · Plasticity</div><h1>Constitutive Equivalence Lab</h1><p>Explore equivalent plastic constitutive parameter sets</p></div><a class="headerlink" href="https://doi.org/10.1007/s12289-014-1173-z" target="_blank" rel="noopener">Reference paper · 2015</a></header>
+<main><aside class="sidebar">
+<section class="card"><h2>Constitutive model</h2><div class="mode-switch" role="group" aria-label="Model configuration mode"><button type="button" class="mode-button active" id="referenceMode" aria-pressed="true">Reference material</button><button type="button" class="mode-button" id="customMode" aria-pressed="false">Custom model</button></div><div id="referenceControls"><div class="field"><label for="material">Published material (Table 1)</label><select id="material"><option value="A">A — HSLA340</option><option value="B">B — AA6016-T4</option><option value="C">C — DC06</option></select></div><div class="model-summary"><div><span>Yield criterion</span><strong id="referenceYield"></strong></div><div><span>Isotropic hardening</span><strong id="referenceHard"></strong></div><div><span>Kinematic hardening</span><strong>Lemaître–Chaboche</strong></div></div><button class="button wide" id="customize">Customize this model</button></div><div id="customControls" hidden><div class="field"><label for="yieldModel">Yield criterion</label><select id="yieldModel"><option value="hill">Hill’48</option><option value="drucker">Drucker + L</option><option value="cb">CB2001</option></select></div><div class="field"><label for="hardLaw">Isotropic hardening law</label><select id="hardLaw"><option value="swift">Swift</option><option value="voce">Voce</option></select></div><div class="field"><label for="kinLaw">Kinematic hardening law</label><select id="kinLaw"><option value="lc">Lemaître–Chaboche</option><option value="none">None</option></select></div><div class="model-seeds"><div class="seed-label">Anisotropy parameters</div><div class="buttons"><button class="button" id="setMises">von Mises</button><button class="button" id="randomize">Randomize</button></div><p class="help">Set spherical isotropy or generate exploratory random coefficients. CB2001 draws are independent and may be inadmissible; see Physical admissibility. Hardening is unchanged.</p></div></div><div id="modelName" class="muted model-source" aria-live="polite"></div><div class="control-divider"></div><h3>Equivalence settings</h3><div class="field"><label for="normalization">Normalization strategy</label><select id="normalization"><option value="manual">Custom factor K</option><option value="rd">Rolling-direction tension</option><option value="three">Average of 3 normal directions</option><option value="six">Normal &amp; shear directions</option></select></div><div class="field"><div class="field-row"><label for="kSlider">Scale factor K</label><input id="kNumber" class="smallnum" type="number" min=".05" max="10" step=".05" value=".5" aria-label="Scale factor K"></div><input id="kSlider" type="range" min=".05" max="3" step=".01" value=".5"></div><div class="formula">σ̄* = σ̄ / √K &nbsp; · &nbsp; ε̄ᵖ* = √K ε̄ᵖ</div><label class="check"><input id="isotropy" type="checkbox">Force original isotropic out-of-plane coefficients after conversion</label><p class="help">Reproduces the A′, B′ and C′ convention for K = 0.5. This can change the physical yield surface.</p><button class="button wide" id="reset">Reset to article example (K = 0.5)</button></section>
+<section class="card"><h2>Matched deformation state</h2><div class="field"><div class="field-row"><label for="ep">Original equivalent plastic strain</label><output id="epVal">0.100</output></div><input id="ep" type="range" min="0" max=".3" step=".005" value=".1"></div><div class="muted">Transformed strain: <output id="eStar"></output></div><p class="help">The two hardening states are compared at corresponding strain coordinates, not the same numerical value of equivalent plastic strain.</p><div class="field"><label for="state">Directional stress state</label><select id="state"><option value="initial">Initial yield</option><option value="current">Current isotropic hardening (centered)</option></select><p class="help">The normalized yield surface shows shape only; it is independent of the selected hardening state.</p></div></section>
+<section class="card"><div class="table-top"><h2>Material parameters</h2><span class="tag">Editable</span></div><div class="muted">The converted set is calculated from the original; edit any original coefficient.</div><div class="tablewrap"><table class="paramtable"><thead><tr><th>Parameter</th><th>Original</th><th>Converted</th></tr></thead><tbody id="params"></tbody></table></div><p id="paramConstraint" class="help" aria-live="polite"></p><button id="exportParams" class="button primary wide">Export parameters CSV</button></section>
+</aside>
+<div class="dashboard">
+<div id="validation" class="status" role="status"></div>
+<section class="card diagnostic-card"><div class="table-top"><div><h2>Physical admissibility</h2><p class="muted">Independent of parameter equivalence · both parameter sets</p></div></div><div id="admissibility" aria-live="polite"></div><p class="help">Angular scan: 0.25°; deviatoric stress sampling + numerical convexity screening. With unconstrained equivalence the diagnostic is shared because scaling preserves shape. Absence of detected violations does not certify global convexity or experimental plausibility. Draws are retained even if inadmissible.</p></section>
+<div class="overview"><div class="metric"><small>Max. initial yield-stress deviation</small><strong id="metricError">—</strong><span class="delta">Sampled stress directions</span></div><div class="metric"><small>Effective plastic work at matched states</small><strong id="metricWork">—</strong><span id="workDelta" class="delta"></span></div><div class="metric"><small>Out-of-plane shear yield (yz)</small><strong id="metricShear">—</strong><span id="shearDelta" class="delta"></span></div></div>
+<section class="card directional"><div class="table-top"><div><h2>Directional properties</h2><p class="muted">α measured from the rolling direction · 0°–90° · original and converted sets</p></div><div class="buttons"><button class="button" id="exportDirectional">Directional CSV</button></div></div><div class="direction-charts">
+<div class="direction-plot"><div class="charttop"><div><h3>Tensile yield stress</h3><div class="muted">Uniaxial tension · σ(α)</div></div><button class="button" data-png="sigmaAlpha">PNG</button></div><canvas class="canvas" id="sigmaAlpha" role="img" aria-label="Directional tensile yield stress"></canvas></div>
+<div class="direction-plot"><div class="charttop"><div><h3>Shear yield stress</h3><div class="muted">Rotated in-plane pure shear · τ(α)</div></div><button class="button" data-png="tauAlpha">PNG</button></div><canvas class="canvas" id="tauAlpha" role="img" aria-label="Directional shear yield stress"></canvas></div>
+<div class="direction-plot"><div class="charttop"><div><h3>Lankford coefficient</h3><div class="muted">Uniaxial associated flow · r(α)</div></div><button class="button" data-png="rAlpha">PNG</button></div><canvas class="canvas" id="rAlpha" role="img" aria-label="Directional Lankford coefficient"></canvas></div>
+</div><div class="legend"><span>Original</span><span class="star">Converted</span></div><div class="help" id="rWarning"></div></section><div class="charts">
+<section class="card chartcard locus-card" id="locusCard"><div class="charttop"><div><h2>Normalized yield surface</h2><p class="muted" id="planeNote">Centered effective stresses · common RD reference</p></div><div class="buttons"><button class="button" data-png="locus">PNG</button><button class="button" id="exportSurface" hidden>3D CSV</button></div></div>
+<div class="locus-controls"><div class="field"><label>Dimension</label><div class="mode-switch" role="group" aria-label="Yield surface dimension"><button type="button" class="mode-button active" id="view2D" aria-pressed="true">2D</button><button type="button" class="mode-button" id="view3D" aria-pressed="false">3D</button></div></div>
+<div class="axis-selects" role="group" aria-label="Stress coordinates">
+<div class="field"><label for="stressX">X axis</label><select id="stressX" aria-label="X axis stress coordinate"></select></div>
+<div class="field"><label for="stressY">Y axis</label><select id="stressY" aria-label="Y axis stress coordinate"></select></div>
+<div class="field" id="stressZControl" hidden><label for="stressZ">Z axis</label><select id="stressZ" aria-label="Z axis stress coordinate"></select></div>
+</div>
+<div class="field" id="cameraControl" hidden><label for="camera3D">Camera view</label><select id="camera3D"><option value="iso">Isometric</option><option value="xy">Along z axis (xy view)</option><option value="xz">Along y axis (xz view)</option><option value="yz">Along x axis (yz view)</option><option value="free">Free rotation</option></select></div>
+<div class="field" id="displayControl" hidden><label for="display3D">Surfaces</label><select id="display3D"><option value="both">Overlay</option><option value="original">Original only</option><option value="converted">Converted only</option></select></div></div>
+<canvas class="canvas" id="locus" role="img" aria-label="Normalized centered yield locus comparison" tabindex="0"></canvas>
+<div class="locus-legend"><div class="legend"><span>Original</span><span class="star">Converted</span></div><div id="locusTools" class="locus-tools" hidden><button class="button" id="zoomOut3D" aria-label="Zoom out">−</button><button class="button" id="zoomIn3D" aria-label="Zoom in">+</button><button class="button" id="reset3D">Reset view</button><p class="help">Drag to rotate · scroll or +/− to zoom</p></div></div>
+<p class="help" id="surfaceScope" hidden>3D sections use three selected effective stress components; all others are zero. Axes share the same scale. The full pressure-independent yield surface has five independent deviatoric stress coordinates.</p>
+<p class="help" id="meshWarning" aria-live="polite" hidden></p>
+<p class="help">Stress components shown are effective: σ − X (normal σ, shear τ). Both sets use the same physical RD yield stress, excluding back stress. Shape only: expansion and translation are intentionally removed.</p></section>
+<section class="card chartcard"><div class="charttop"><div><h2>Isotropic hardening</h2><p class="muted">Equivalent stress vs. equivalent plastic strain</p></div><button class="button" data-png="hardening">PNG</button></div><canvas class="canvas" id="hardening" role="img" aria-label="Isotropic hardening curves"></canvas><div class="legend"><span>Original</span><span class="star">Converted</span></div></section>
+<section class="card chartcard"><div class="charttop"><div><h2>Kinematic hardening</h2><p class="muted">Proportional loading: equivalent back stress</p></div><button class="button" data-png="backstress">PNG</button></div><canvas class="canvas" id="backstress" role="img" aria-label="Equivalent back stress curves"></canvas><div class="legend"><span>Original</span><span class="star">Converted</span></div></section>
+<section class="card chartcard"><div class="charttop"><div><h2>Physical uniaxial response</h2><p class="muted">Monotonic proportional tension · plastic strain only</p></div><select id="direction" aria-label="Tensile direction"><option value="0">0° (RD)</option><option value="45">45°</option><option value="90">90° (TD)</option></select></div><canvas class="canvas" id="physical" role="img" aria-label="Physical stress strain comparison"></canvas><div class="legend"><span>Original</span><span class="star">Converted</span></div></section>
+</div>
+<section class="card"><div class="table-top"><div><h2>Verification at the selected state</h2><p class="muted">Centered isotropic yield stresses; equivalent hardening coordinates and effective plastic work from the isotropic hardening law (Eq. 22).</p></div><div class="buttons"><button class="button" data-png="locus">Locus PNG</button><button class="button primary" id="exportCurves">Export curves CSV</button></div></div><div class="tablewrap"><table class="paramtable"><thead><tr><th>Physical or equivalent quantity</th><th>Original</th><th>Converted</th><th>Change</th></tr></thead><tbody id="verify"></tbody></table></div></section>
+<section class="card notes"><h2>Method and scope</h2><p>Implemented directly from equations (3), (6), (8)–(14), (17)–(19), (21)–(28) and (31). The equivalent back-stress curve and physical uniaxial response assume proportional monotonic loading. The original Swift prestrain is inferred from the rounded Y₀, C and n in Table 1. Converted coefficients are evaluated without rounding.</p><p>The normalization strategies for Drucker + L and CB2001 use the corresponding quadratic reference (c = 0), as proposed in the paper. Directional shear uses a pure in-plane shear stress tensor rotated by α; the Lankford coefficient is the ratio of transverse to thickness plastic strain increments from centered finite differences of the homogeneous yield polynomial (the common gradient factor cancels in the ratio). Custom mode starts from the selected reference dataset; model changes use isotropic yield coefficients or illustrative hardening seeds, not a new calibration. Randomize normalizes the RD yield norm to unity for Hill’48 and Drucker + L; Drucker + L retains its convexity interval for c. CB2001 instead draws all coefficients independently (uniform a ∈ [0.25, 2.5], b ∈ [−3, 4], c ∈ [−3, 3]) without rejection or RD rescaling. These are exploratory sampling ranges, not physical bounds. The diagnostic checks both sets: 0.25° angular scan of directional yield and flow, sampled five-dimensional stress directions, finite-difference Hessian tests and local triangle-inequality witnesses. Absence of a detected violation is not a global proof. Negative r-values and nearly zero thickness strain indicate unusual sheet-forming flow, not necessarily mathematical nonconvexity. Hardening parameters are unchanged by these buttons. The normalized yield sections use centered effective stress coordinates and the original physical RD yield stress at the corresponding isotropic hardening state for both parameter sets. This common, instantaneous normalization removes expansion and center translation without concealing shape differences. Independent axis selectors support all ordered pairs and triples of distinct stress components. 3D views are radial sections in three selected independent stress components with remaining effective stresses zero; the three normal stresses are displayed as an open cylinder clipped to a finite mean stress range solely for visualization, with no hydrostatic yield limit. 3D rendering is a sampled visualization, not a convexity certificate. Absolute yield surfaces with kinematic translation require a specified loading history and back-stress tensor. The sampled stress-direction check is not a proof of global convexity. The tool does not run DD3IMP, simulate cyclic reversal or reproduce finite-element drawing results.</p></section>
+</div></main><footer><div class="author-footer"><div class="author-name">Developed by <strong>Pedro A. Prates</strong></div><div class="author-affiliation">University of Aveiro · <a href="mailto:prates@ua.pt">prates@ua.pt</a></div><div class="author-version">Constitutive Equivalence Lab v0.9 · ReachOptimum</div><div class="author-note">AI-assisted JavaScript implementation · Constitutive verification completed; FE validation pending</div></div><div class="paper-reference"><strong>Scientific reference:</strong> P. A. Prates, M. C. Oliveira, J. V. Fernandes (2015). On the equivalence between sets of parameters of the yield criterion and the isotropic and kinematic hardening laws. <em>International Journal of Material Forming, 8</em>, 505–515. <a href="https://doi.org/10.1007/s12289-014-1173-z" target="_blank" rel="noopener">doi:10.1007/s12289-014-1173-z</a>.</div></footer>
+<script id="engine">
+"use strict";
+const PRESETS={
+ A:{name:"HSLA340",model:"hill",law:"swift",p:{F:.414,G:.558,H:.442,L:1.5,M:1.5,N:1.52},h:{Y0:367.7,C:530.9,n:.139,CX:20.7,XSat:98}},
+ B:{name:"AA6016-T4",model:"drucker",law:"voce",p:{C1:1.1704,C2:1.1535,C3:.9489,C4:1,C5:1,C6:.9766,c:.2954},h:{Y0:124.2,RSat:167,CY:9.5,CX:146.5,XSat:34.9}},
+ C:{name:"DC06",model:"cb",law:"swift",p:{a1:1.4076,a2:1.6795,a3:.5007,a4:1.0784,a5:1,a6:1,b1:-1.524,b2:.7165,b3:6.0672,b4:3.344,b5:3.0156,b6:1,b7:1,b8:1,b9:1,b10:1.4879,b11:1,c:.8202},h:{Y0:122.2,C:435,n:.219,CX:1.45,XSat:116.7}}
+};
+const clone=x=>JSON.parse(JSON.stringify(x));
+function yieldPolynomial(model,p,[x,y,z,yz,xz,xy]){
+ if(model==="hill")return p.F*(y-z)**2+p.G*(z-x)**2+p.H*(x-y)**2+2*(p.L*yz*yz+p.M*xz*xz+p.N*xy*xy);
+ let j2,j3;
+ if(model==="drucker"){
+  const t=((p.C2+p.C3)*x-p.C3*y-p.C2*z)/3,u=(-p.C3*x+(p.C3+p.C1)*y-p.C1*z)/3,v=(-p.C2*x-p.C1*y+(p.C1+p.C2)*z)/3;
+  const d=p.C4*yz,e=p.C5*xz,f=p.C6*xy;
+  j2=(t*t+u*u+v*v)/2+d*d+e*e+f*f;
+  j3=t*u*v+2*d*e*f-t*d*d-u*e*e-v*f*f;
+ }else{
+  j2=(p.a1*(x-y)**2+p.a2*(y-z)**2+p.a3*(z-x)**2)/6+p.a4*xy*xy+p.a5*xz*xz+p.a6*yz*yz;
+  const b=i=>p["b"+i];
+  j3=((b(1)+b(2))*x**3+(b(3)+b(4))*y**3+(2*(b(1)+b(4))-b(2)-b(3))*z**3)/27
+    -((b(1)*y+b(2)*z)*x*x+(b(3)*z+b(4)*x)*y*y+((b(1)-b(2)+b(4))*x+(b(1)-b(3)+b(4))*y)*z*z)/9
+    +2*(b(1)+b(4))*x*y*z/9
+    -xz*xz*(2*b(9)*y-b(8)*z-(2*b(9)-b(8))*x)/3
+    -xy*xy*(2*b(10)*z-b(5)*y-(2*b(10)-b(5))*x)/3
+    -yz*yz*((b(6)+b(7))*x-b(6)*y-b(7)*z)/3+2*b(11)*xy*yz*xz;
+ }
+ return j2**3-p.c*j3*j3;
+}
+function norm(model,p,v){const f=yieldPolynomial(model,p,v);return f>=0?(model==="hill"?Math.sqrt(f):Math.sqrt(3)*Math.pow(f,1/6)):NaN;
+}
+function scaleModel(m,K,wrong=false){
+ const r=clone(m),s=Math.sqrt(K);
+ for(const key in r.p){if(key==="c")continue;r.p[key]/=m.model==="hill"?K:m.model==="drucker"?s:key.startsWith("a")?K:s**3}
+ if(wrong){const keys=m.model==="hill"?["L","M"]:m.model==="drucker"?["C4","C5"]:["a5","a6","b6","b7","b8","b9","b11"];for(const key of keys)r.p[key]=m.model==="hill"?1.5:1}
+ r.h.Y0/=s;r.h.CX/=s;r.h.XSat/=s;
+ if(m.law==="swift")r.h.C/=s**(1+m.h.n);else{r.h.RSat/=s;r.h.CY/=s}
+ return r;
+}
+function eps0(m){return (m.h.Y0/m.h.C)**(1/m.h.n)}
+function Y(m,e){const h=m.h;return m.law==="swift"?h.C*(eps0(m)+e)**h.n:h.Y0+h.RSat*(-Math.expm1(-h.CY*e))}
+function X(m,e){if(m.kin==="none")return 0;return m.h.XSat*(-Math.expm1(-m.h.CX*e))}
+function W(m,e){const h=m.h;if(m.law==="swift"){const e0=eps0(m);return h.C*((e0+e)**(h.n+1)-e0**(h.n+1))/(h.n+1)}
+ return (h.Y0+h.RSat)*e+h.RSat*Math.expm1(-h.CY*e)/h.CY}
+function uni(deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return [c*c,s*s,0,0,0,c*s]}
+function shearDir(deg){const a=2*deg*Math.PI/180;return [-Math.sin(a),Math.sin(a),0,0,0,Math.cos(a)]}
+function flowComponents(m,deg){
+ const d=uni(deg),t=uni(deg+90),z=[0,0,1,0,0,0],h=1e-4, F=v=>yieldPolynomial(m.model,m.p,v);
+ const f=F(d),D=v=>{const evalAt=k=>F(d.map((x,i)=>x+k*h*v[i]));return (evalAt(-2)-8*evalAt(-1)+8*evalAt(1)-evalAt(2))/(12*h)};
+ const gt=D(t),gz=D(z),scale=Math.max(Math.abs(f),Math.abs(gt),Math.abs(gz),Number.MIN_VALUE);
+ return {f,gt,gz,scale,r:f>0&&Number.isFinite(gt)&&Number.isFinite(gz)&&Math.abs(gz)>1e-9*scale?gt/gz:NaN};
+}
+function rValue(m,deg){return flowComponents(m,deg).r}
+function directional(m,e){return Array.from({length:91},(_,a)=>({a,sigma:radius(m,e,uni(a)),tau:radius(m,e,shearDir(a)),r:rValue(m,a)}))}
+function isotropicParams(model){if(model==="hill")return {F:.5,G:.5,H:.5,L:1.5,M:1.5,N:1.5};if(model==="drucker")return {C1:1,C2:1,C3:1,C4:1,C5:1,C6:1,c:0};return {...Object.fromEntries(Array.from({length:6},(_,i)=>["a"+(i+1),1])),...Object.fromEntries(Array.from({length:11},(_,i)=>["b"+(i+1),1])),c:0}}
+const C_MIN=-27/8,C_MAX=9/4;
+function validDruckerC(c){return Number.isFinite(c)&&c>=C_MIN&&c<=C_MAX}
+function druckerToCB(p){
+ const {C1,C2,C3,C4,C5,C6,c}=p;
+ const A=[[C2+C3,-C3,-C2],[-C3,C3+C1,-C1],[-C2,-C1,C1+C2]];
+ const q=[0,1,2].map(j=>A.reduce((sum,row)=>sum+row[j]**2,0)/3);
+ const b=(i,j)=>-A.reduce((sum,row,k)=>sum+row[j]*A[(k+1)%3][i]*A[(k+2)%3][i],0)/3;
+ return {a1:(q[0]+q[1]-q[2])/2,a2:(q[1]+q[2]-q[0])/2,a3:(q[0]+q[2]-q[1])/2,
+ a4:C6*C6,a5:C5*C5,a6:C4*C4,
+ b1:b(0,1),b2:b(0,2),b3:b(1,2),b4:b(1,0),b5:C1*C6*C6,b6:C3*C4*C4,b7:C2*C4*C4,
+ b8:C1*C5*C5,b9:(C1+C3)*C5*C5/2,b10:(C1+C2)*C6*C6/2,b11:C4*C5*C6,c};
+}
+function randomParams(model,rng=Math.random){
+ const p=isotropicParams(model),factor=()=>Math.exp((rng()-.5)*.8),uniform=(a,b)=>a+(b-a)*rng();
+ if(model==="cb"){
+  // Pure independent sampling: retain every draw, including inadmissible ones.
+  for(let i=1;i<=6;i++)p["a"+i]=uniform(.25,2.5);
+  for(let i=1;i<=11;i++)p["b"+i]=uniform(-3,4);
+  p.c=uniform(-3,3);return p;
+ }
+ if(model==="hill"){for(const k of Object.keys(p))p[k]*=factor();const q=p.G+p.H;for(const k in p)p[k]/=q;return p;}
+ // Draw from the convex linear-transform family; CB coefficients are mapped analytically.
+ const d=isotropicParams("drucker");
+ for(let i=1;i<=6;i++)d["C"+i]*=factor();
+ // Keep random draws away from zero (where b has no effect) and the limiting curvatures.
+ const u=rng();d.c=u<.6?C_MIN+.025+(u/.6)*(-.05-C_MIN-.025):.05+((u-.6)/.4)*(C_MAX-.075);
+ const q=norm("drucker",d,[1,0,0,0,0,0]);for(let i=1;i<=6;i++)d["C"+i]/=q;
+ return d;
+}
+const axes=Array.from({length:6},(_,i)=>Array.from({length:6},(_,j)=>+(i===j)));
+function normFactor(m,mode){const p={...m.p,c:0};const n=axes.map(v=>norm(m.model,p,v)**2);if(mode==="rd")return n[0];if(mode==="three")return (n[0]+n[1]+n[2])/3;return (n[0]+n[1]+n[2]+(n[3]+n[4]+n[5])/3)/6}
+const stressLabels=["σxx","σyy","σzz","τyz","τxz","τxy"];
+const planes={xy:[0,1,"σxx","σyy"],oop:[4,3,"τxz","τyz"],zy:[2,3,"σzz","τyz"],zx:[2,4,"σzz","τxz"],xs:[0,5,"σxx","τxy"]};
+for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
+ if(!Object.values(planes).some(p=>p.slice(0,2).includes(i)&&p.slice(0,2).includes(j)))planes["p"+i+j]=[i,j,stressLabels[i],stressLabels[j]];
+}
+function radius(m,e,dir){const q=norm(m.model,m.p,dir);return q>0?Y(m,e)/q:NaN}
+function locusPoints(m,e,plane){const [i,j]=Array.isArray(plane)?plane:planes[plane];return Array.from({length:361},(_,a)=>{const t=a*Math.PI/180,v=[0,0,0,0,0,0];v[i]=Math.cos(t);v[j]=Math.sin(t);const r=radius(m,e,v);return [r*v[i],r*v[j]]})}
+function normalizedLoci(a,b,e,es,plane){
+ const ref=radius(a,e,axes[0]);
+ return [a,b].map((m,i)=>locusPoints(m,i?es:e,plane).map(([x,y])=>ref>0?[x/ref,y/ref]:[NaN,NaN]));
+}
+
+const spaces3D=[[0,1,5],...Array.from({length:6},(_,i)=>Array.from({length:6-i-1},(_,j)=>Array.from({length:6-(i+j+1)-1},(_,k)=>[i,i+j+1,i+j+k+2]))).flat(2).filter(a=>a.join()!=="0,1,5")];
+const MESH_LAT=32,MESH_LON=64;
+function isNormalTriple(indices){return indices.length===3&&indices.every(i=>i<3)&&new Set(indices).size===3}
+const HYDRO_LIMIT=1; // displayed normalized mean normal stress, not a yield bound
+
+function normalizedMesh(m,e,ref,indices,lat=MESH_LAT,lon=MESH_LON){
+ const vertices=[];
+ if(isNormalTriple(indices)){
+  // Pressure independence: extrude the deviatoric principal-stress locus.
+  // Parameter p/σRD ranges from −1 to +1 solely to clip the infinite cylinder for display.
+  for(let i=0;i<=lat;i++){const p=HYDRO_LIMIT*(2*i/lat-1);for(let j=0;j<lon;j++){
+   const t=2*Math.PI*j/lon,co=Math.cos(t),si=Math.sin(t),d=[co/Math.sqrt(2)+si/Math.sqrt(6),-co/Math.sqrt(2)+si/Math.sqrt(6),-2*si/Math.sqrt(6)];
+   const r=ref>0?radius(m,e,[...d,0,0,0])/ref:NaN;vertices.push(indices.map(index=>p+d[index]*r));
+  }}return vertices;
+ }
+ for(let i=0;i<=lat;i++){const phi=Math.PI*i/lat;for(let j=0;j<lon;j++){
+  const theta=2*Math.PI*j/lon,dir=[Math.sin(phi)*Math.cos(theta),Math.sin(phi)*Math.sin(theta),Math.cos(phi)],v=[0,0,0,0,0,0];
+  indices.forEach((index,k)=>v[index]=dir[k]);const rad=ref>0?radius(m,e,v)/ref:NaN;vertices.push(dir.map(x=>x*rad));
+ }}
+ return vertices;
+}
+function normalizedMeshes(a,b,e,es,indices){const ref=radius(a,e,axes[0]);return [normalizedMesh(a,e,ref,indices),normalizedMesh(b,es,ref,indices)]}
+function sampleDirections(){const v=[...axes,...Array.from({length:91},(_,i)=>uni(i))];for(const plane of Object.values(planes)){for(let a=0;a<360;a+=10){const t=a*Math.PI/180,d=[0,0,0,0,0,0];d[plane[0]]=Math.cos(t);d[plane[1]]=Math.sin(t);v.push(d)}} let seed=5;for(let i=0;i<200;i++){v.push(Array.from({length:6},()=>{seed=(1664525*seed+1013904223)>>>0;return seed/4294967296*2-1}))}return v}
+// Orthonormal coordinates on the five-dimensional deviatoric stress space.
+function devStress(u){const [a,b,d,e,f]=u;return [a/Math.sqrt(2)+b/Math.sqrt(6),-a/Math.sqrt(2)+b/Math.sqrt(6),-2*b/Math.sqrt(6),d/Math.sqrt(2),e/Math.sqrt(2),f/Math.sqrt(2)]}
+function devCoords(v){return [(v[0]-v[1])/Math.sqrt(2),(v[0]+v[1]-2*v[2])/Math.sqrt(6),v[3]*Math.sqrt(2),v[4]*Math.sqrt(2),v[5]*Math.sqrt(2)]}
+function unit5(v){const n=Math.hypot(...v);return n>1e-12?v.map(x=>x/n):null}
+const diagnosticDirs=sampleDirections().map(v=>unit5(devCoords(v))).filter(Boolean);
+let diagSeed=15439;
+for(let i=0;i<384;i++){diagSeed=(1664525*diagSeed+1013904223)>>>0;const rnd=()=>{diagSeed=(1664525*diagSeed+1013904223)>>>0;return diagSeed/4294967296*2-1};diagnosticDirs.push(unit5(Array.from({length:5},rnd)))}
+function smallestEigen(H){
+ const A=H.map(r=>r.slice()),V=H.map((r,i)=>r.map((_,j)=>+(i===j))),n=A.length;
+ for(let sweep=0;sweep<50;sweep++){
+  let p=0,q=1,big=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>big){big=Math.abs(A[i][j]);p=i;q=j}
+  if(big<1e-11)break;
+  const t=.5*Math.atan2(2*A[p][q],A[q][q]-A[p][p]),c=Math.cos(t),s=Math.sin(t),a=A[p][p],b=A[q][q],r=A[p][q];
+  for(let k=0;k<n;k++){if(k!==p&&k!==q){const x=A[k][p],y=A[k][q];A[k][p]=A[p][k]=c*x-s*y;A[k][q]=A[q][k]=s*x+c*y}const x=V[k][p],y=V[k][q];V[k][p]=c*x-s*y;V[k][q]=s*x+c*y}
+  A[p][p]=c*c*a-2*s*c*r+s*s*b;A[q][q]=s*s*a+2*s*c*r+c*c*b;A[p][q]=A[q][p]=0;
+ }
+ const diag=A.map((r,i)=>r[i]),j=diag.indexOf(Math.min(...diag));return {value:diag[j],vec:V.map(r=>r[j])};
+}
+function assessAdmissibility(m){
+ const issues=[],warn=[],F=u=>yieldPolynomial(m.model,m.p,devStress(u)),raw=diagnosticDirs.map(F),scale=Math.max(...raw.filter(Number.isFinite).map(Math.abs),Number.MIN_VALUE);
+ let bad=raw.filter(x=>!Number.isFinite(x)||x<=0).length,near=raw.filter(x=>x>0&&x/scale<1e-8).length;
+ if(bad)issues.push("Non-positive or invalid yield polynomial in "+bad+" sampled deviatoric directions; yield surface is not physically admissible there.");
+ if(near)warn.push("Near-zero yield polynomial in "+near+" sampled directions; very large yield stresses possible.");
+ const scan=Array.from({length:361},(_,i)=>{const a=i/4,flow=flowComponents(m,a),shear=yieldPolynomial(m.model,m.p,shearDir(a));return {a,...flow,shear}});
+ const fmax=Math.max(...scan.map(d=>Math.abs(d.f)).filter(Number.isFinite),Number.MIN_VALUE),tmax=Math.max(...scan.map(d=>Math.abs(d.shear)).filter(Number.isFinite),Number.MIN_VALUE);
+ const ang=a=>a.toFixed(2)+"°",pole=[],sigmaPole=[],tauPole=[];
+ let negR=0,badR=0,largeR=0,invalidSigma=0,invalidTau=0;
+ for(let i=0;i<scan.length;i++){const d=scan[i],prev=scan[i-1];
+  if(!Number.isFinite(d.f)||d.f<=0)invalidSigma++;
+  if(!Number.isFinite(d.shear)||d.shear<=0)invalidTau++;
+  if(Number.isFinite(d.r)&&d.r<0)negR++;if(!Number.isFinite(d.r))badR++;if(Number.isFinite(d.r)&&Math.abs(d.r)>20)largeR++;
+  if(d.f>0&&Math.abs(d.gz)/d.scale<1e-4)pole.push(d.a);
+  if(d.f>0&&d.f/fmax<1e-5)sigmaPole.push(d.a);
+  if(d.shear>0&&d.shear/tmax<1e-5)tauPole.push(d.a);
+  if(prev){
+   if(prev.f>0&&d.f>0&&prev.gz*d.gz<0)pole.push(d.a-.125);
+   if(prev.f*d.f<0)sigmaPole.push(d.a-.125);
+   if(prev.shear*d.shear<0)tauPole.push(d.a-.125);
+  }
+ }
+ const first=a=>ang(a[0])+(a.length>1?" (additional locations detected)":"");
+ if(invalidSigma)issues.push("σ(α) undefined or unbounded in "+invalidSigma+" angular samples.");
+ if(invalidTau)issues.push("τ(α) undefined or unbounded in "+invalidTau+" angular samples.");
+ if(sigmaPole.length)issues.push("Possible σ(α) divergence near "+first(sigmaPole)+": tensile yield polynomial crosses or approaches zero.");
+ if(tauPole.length)issues.push("Possible τ(α) divergence near "+first(tauPole)+": shear yield polynomial crosses or approaches zero.");
+ if(pole.length)warn.push("Possible r(α) pole or indeterminate ratio near "+first(pole)+": thickness plastic strain derivative crosses or approaches zero.");
+ if(badR)warn.push("r(α) undefined in "+badR+" angular samples.");
+ if(negR)warn.push("Negative r(α) in "+negR+" angular samples — atypical for conventional sheet forming, not by itself proof of nonconvexity.");
+ if(largeR)warn.push("Large |r(α)| > 20 in "+largeR+" angular samples; inspect possible asymptotic behaviour.");
+ // Numerical Hessian screening, followed by a direct triangle-inequality check at a candidate.
+ let witness=null,minEig=0; const h=.002;
+ if(Number.isFinite(scale)&&scale>Number.MIN_VALUE){
+  const f=u=>F(u)/scale;
+  for(let d=0;d<diagnosticDirs.length;d++){
+   const u=diagnosticDirs[d],f0=raw[d]/scale;if(!(f0>0))continue;
+   const H=Array.from({length:5},()=>Array(5).fill(0));
+   for(let i=0;i<5;i++){const v=u.slice(),w=u.slice();v[i]+=h;w[i]-=h;H[i][i]=(f(v)-2*f0+f(w))/(h*h);
+    for(let j=0;j<i;j++){const v=u.slice(),w=u.slice(),x=u.slice(),y=u.slice();v[i]+=h;v[j]+=h;w[i]+=h;w[j]-=h;x[i]-=h;x[j]+=h;y[i]-=h;y[j]-=h;H[i][j]=H[j][i]=(f(v)-f(w)-f(x)+f(y))/(4*h*h)}}
+   if(!H.flat().every(Number.isFinite))continue;
+   const eig=smallestEigen(H),hs=Math.max(...H.flat().map(Math.abs),1e-12);minEig=Math.min(minEig,eig.value/hs);
+   if(eig.value < -1e-4*hs){
+    const phi=v=>norm(m.model,m.p,devStress(v)),mid=phi(u);
+    for(const delta of [.03,.01,.003]){const aa=phi(u.map((x,i)=>x+delta*eig.vec[i])),bb=phi(u.map((x,i)=>x-delta*eig.vec[i]));if(Number.isFinite(aa)&&Number.isFinite(bb)&&mid>(aa+bb)/2+1e-9*Math.max(mid,aa,bb)){witness={gap:(mid-(aa+bb)/2)/mid};break}}
+    if(witness)break;
+   }
+  }
+ }
+ if(witness)issues.push("Non-convexity detected: a sampled midpoint violates the convexity inequality (relative gap "+(100*witness.gap).toPrecision(3)+"%).");
+ else if(minEig< -1e-4)warn.push("Possible non-convexity: negative numerical Hessian eigenvalue; no direct midpoint witness confirmed.");
+ return {issues,warn,pole,sigmaPole,tauPole,samples:diagnosticDirs.length,witness};
+}
+function maxDeviation(a,b){let max=0;for(const d of sampleDirections()){const u=radius(a,0,d),v=radius(b,0,d);if(!Number.isFinite(u)||!Number.isFinite(v))return NaN;max=Math.max(max,Math.abs(v/u-1))}return max}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let modelMode="reference",modelSource="",modified=false, directionData=[], material=clone(PRESETS.A), converted=scaleModel(material,.5), K=.5, pointsData={}, currentRows=[];
+const labels={Y0:"Y₀ (MPa)",C:"C (MPa)",n:"n",RSat:"Rₛₐₜ (MPa)",CY:"Cᵧ",CX:"Cₓ",XSat:"Xₛₐₜ (MPa)"};
+const names={hill:"Hill’48",drucker:"Drucker + L",cb:"CB2001"};
+const format=(v,d=4)=>Number.isFinite(v)?v.toFixed(d):"Invalid";
+function renderTable(){
+ let html='<tr class="group"><td colspan="3">Yield criterion</td></tr>';
+ const group=(obj,key)=>Object.entries(obj).map(([k,v])=>'<tr><td class="tablelabel">'+(labels[k]||k)+'</td><td><input aria-label="Original '+k+'" type="number" step="any"'+(material.model==="drucker"&&key==="p"&&k==="c"?' min="-3.375" max="2.25" title="Convexity: −3.375 ≤ c ≤ 2.25"':'')+' data-group="'+key+'" data-key="'+k+'" value="'+v+'"></td><td id="v_'+key+'_'+k+'"></td></tr>').join("");
+ html+=group(material.p,"p")+'<tr class="group"><td colspan="3">Isotropic hardening</td></tr>';
+ for(const k of Object.keys(material.h).filter(k=>!["CX","XSat"].includes(k)))html+=group({[k]:material.h[k]},"h");
+ if(material.law==="swift")html+='<tr><td>ε₀ (inferred)</td><td id="e0a"></td><td id="e0b"></td></tr>';
+ html+='<tr class="group"><td colspan="3">Kinematic hardening</td></tr>'+group({CX:material.h.CX,XSat:material.h.XSat},"h");
+ $("params").innerHTML=html;
+ const constraint=$("paramConstraint"),hint=material.model==="drucker"?"Convexity range: −3.375 ≤ c ≤ 2.25.":material.model==="cb"?"General CB2001: independent coefficient edits are not guaranteed convex.":"";constraint.textContent=hint;
+ $("params").querySelectorAll("input").forEach(i=>i.addEventListener("change",()=>{const v=i.valueAsNumber;if(material.model==="drucker"&&i.dataset.group==="p"&&i.dataset.key==="c"&&!validDruckerC(v)){i.value=material.p.c;constraint.textContent="Rejected: c must be between −3.375 and 2.25. Previous value retained.";return}constraint.textContent=hint;if(Number.isFinite(v)){material[i.dataset.group][i.dataset.key]=v;enterCustom("Edited parameters from "+material.name+".",false);if($("normalization").value!=="manual")applyNormalization();else update()}else{i.value=material[i.dataset.group][i.dataset.key]}}));
+}
+function updateModelLabel(){
+ $("referenceControls").hidden=modelMode!=="reference";$("customControls").hidden=modelMode!=="custom";
+ for(const [id,active] of [["referenceMode",modelMode==="reference"],["customMode",modelMode==="custom"]]){$(id).classList.toggle("active",active);$(id).setAttribute("aria-pressed",active)}
+ $("referenceYield").textContent=names[material.model];$("referenceHard").textContent=material.law==="swift"?"Swift":"Voce";
+ $("modelName").textContent=modelMode==="reference"?"Prates et al. (2015) · Table 1 · published parameter set.":(modelSource||"Custom parameters derived from "+material.name+".")+" Not a newly calibrated material.";
+}
+function syncModelSelectors(){$("yieldModel").value=material.model;$("hardLaw").value=material.law;$("kinLaw").value=material.kin||"lc"}
+function enterCustom(source,refresh=true){modelMode="custom";modified=true;if(source)modelSource=source;else if(!modelSource)modelSource="Starting from "+material.name+" (Table 1).";syncModelSelectors();updateModelLabel();if(refresh)update()}
+function loadPreset(){modelMode="reference";material=clone(PRESETS[$("material").value]);material.kin="lc";modified=false;modelSource="";syncModelSelectors();updateModelLabel();renderTable();applyNormalization()}
+function resetAnisotropy(random){material.p=random?randomParams(material.model):isotropicParams(material.model);enterCustom(random?(material.model==="cb"?"Independent CB2001 draw (no rejection or RD rescaling); a ∈ [0.25, 2.5], b ∈ [−3, 4], c ∈ [−3, 3].":"Randomized anisotropy; σRD normalized to Y₀."):"von Mises reference (spherical isotropy in deviatoric stress space).",false);renderTable();applyNormalization()}
+function changeYield(){const base=PRESETS[$("material").value];material.model=$("yieldModel").value;material.p=material.model===base.model?clone(base.p):isotropicParams(material.model);enterCustom(material.model===base.model?"Reference yield coefficients restored; custom model.":"Isotropic starting coefficients for "+names[material.model]+".",false);renderTable();applyNormalization()}
+function changeHardening(){const base=PRESETS[$("material").value],law=$("hardLaw").value,old=material.h,keep={CX:old.CX,XSat:old.XSat};
+ if(law===base.law){material.h={...clone(base.h),...keep};}
+ else{const Y0=old.Y0;let slope=material.law==="swift"?old.n*Y0/eps0(material):old.RSat*old.CY;
+ if(!(slope>0))slope=Y0*5;
+ if(law==="swift"){const n=.2,e0=n*Y0/slope;material.h={Y0,C:Y0/e0**n,n,...keep}}
+ else{const RSat=Y0*.5;material.h={Y0,RSat,CY:slope/RSat,...keep}}
+ }
+ material.law=law;enterCustom("Hardening law changed; illustrative seed or reference coefficients.",false);renderTable();update()
+}
+function changeKin(){material.kin=$("kinLaw").value;enterCustom("Kinematic hardening selection changed.",false);update()}
+function applyNormalization(){let mode=$("normalization").value;if(mode!=="manual"){let k=normFactor(material,mode);if(!Number.isFinite(k)||k<=0){$("normalization").value="manual"}else K=k}update()}
+function nice(v){if(!(v>0))return 1;const pow=10**Math.floor(Math.log10(v));return [1,2,2.5,5,10].find(x=>x*pow>=v)*pow}
+const COLORS=["#007d84","#be6335"];
+function drawChart(id,series,{xlabel="",ylabel="",square=false,origin=false,angle=false,markers=[]}={}){
+ const c=$(id);if(!c)return;const rect=c.getBoundingClientRect();const w=Math.max(200,rect.width),h=Math.max(180,rect.height);const dpr=Math.min(window.devicePixelRatio||1,2);c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const ctx=c.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+ const l=64,r=18,t=17,b=47,pw=w-l-r,ph=h-t-b;const pts=series.flat().filter(p=>p.every(Number.isFinite));if(!pts.length){ctx.font="14px system-ui";ctx.fillStyle="#923727";ctx.fillText("No valid data",20,30);return}
+ let xmin=origin?0:Math.min(...pts.map(p=>p[0])),xmax=Math.max(...pts.map(p=>p[0])),ymin=origin?0:Math.min(...pts.map(p=>p[1])),ymax=Math.max(...pts.map(p=>p[1]));
+ let xstep,ystep;
+ if(square){const max=Math.max(Math.abs(xmin),Math.abs(xmax),Math.abs(ymin),Math.abs(ymax))*1.18;const scale=Math.min(pw,ph)/(2*max);xmin=-pw/(2*scale);xmax=-xmin;ymin=-ph/(2*scale);ymax=-ymin;xstep=ystep=nice(max/3)}
+ else{if(angle){const mid=(ymax+ymin)/2,span=Math.max(ymax-ymin,ylabel==="r (–)"?.2:Math.max(1,Math.abs(mid)*.05));ymin=mid-span*.6;ymax=mid+span*.6;}xstep=nice((xmax-xmin)*1.03/5);ystep=nice((ymax-ymin)*1.03/5);xmax=Math.ceil(xmax*1.03/xstep)*xstep;ymax=Math.ceil(ymax*1.03/ystep)*ystep;xmin=Math.floor(xmin/xstep)*xstep;ymin=Math.floor(ymin/ystep)*ystep}
+ if(angle){xmin=0;xmax=90;xstep=15;}if(xmax===xmin)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;
+ const X=x=>l+(x-xmin)/(xmax-xmin)*pw,Yp=y=>t+(ymax-y)/(ymax-ymin)*ph;
+ ctx.font="11px system-ui";ctx.fillStyle="#536674";ctx.strokeStyle="#e1e9ed";ctx.lineWidth=1;
+ const tick=x=>Math.abs(x)<1e-10?"0":Math.abs(x)<1?Number(x.toPrecision(3)).toString():Math.round(x*100)/100+"";
+ for(let x=Math.ceil(xmin/xstep)*xstep;x<=xmax+1e-8;x+=xstep){ctx.beginPath();ctx.moveTo(X(x),t);ctx.lineTo(X(x),t+ph);ctx.stroke();ctx.textAlign="center";ctx.fillText(tick(x),X(x),t+ph+16)}
+ for(let y=Math.ceil(ymin/ystep)*ystep;y<=ymax+1e-8;y+=ystep){ctx.beginPath();ctx.moveTo(l,Yp(y));ctx.lineTo(l+pw,Yp(y));ctx.stroke();ctx.textAlign="right";ctx.fillText(tick(y),l-7,Yp(y)+4)}
+ ctx.strokeStyle="#9badb5";ctx.strokeRect(l,t,pw,ph);if(square){ctx.beginPath();ctx.moveTo(X(0),t);ctx.lineTo(X(0),t+ph);ctx.moveTo(l,Yp(0));ctx.lineTo(l+pw,Yp(0));ctx.stroke()}
+ ctx.fillStyle="#344e5c";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText(xlabel,l+pw/2,h-4);ctx.save();ctx.translate(14,t+ph/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylabel,0,0);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.rect(l,t,pw,ph);ctx.clip();
+ series.forEach((s,i)=>{ctx.beginPath();let started=false;for(const [x,y] of s){if(!Number.isFinite(x)||!Number.isFinite(y)){started=false;continue}if(!started){ctx.moveTo(X(x),Yp(y));started=true}else ctx.lineTo(X(x),Yp(y))}ctx.strokeStyle=COLORS[i];ctx.lineWidth=i===0?2.8:2;ctx.setLineDash(i?[6,4]:[]);ctx.stroke()});
+ markers.forEach(([x,y],i)=>{if(!Number.isFinite(x)||!Number.isFinite(y))return;ctx.beginPath();ctx.setLineDash([]);ctx.arc(X(x),Yp(y),4,0,2*Math.PI);ctx.fillStyle=COLORS[i];ctx.fill();ctx.strokeStyle="white";ctx.lineWidth=1.5;ctx.stroke()});ctx.restore();
+}
+let view3D=false,meshes=[],lastSurfaceKey="",camera={yaw:-Math.PI/4,pitch:Math.atan(1/Math.sqrt(2)),zoom:1};
+const axisSelects=[$("stressX"),$("stressY"),$("stressZ")];
+axisSelects.forEach((select,k)=>{
+ select.innerHTML=stressLabels.map((label,j)=>'<option value="'+j+'">'+label+'</option>').join("");
+ select.value=[0,1,5][k];
+});
+function activeSpace(){return axisSelects.map(s=>+s.value)}
+function activePlane(){const [x,y]=activeSpace();return [x,y,stressLabels[x],stressLabels[y]]}
+function syncAxisChoices(){
+ const active=view3D?axisSelects:axisSelects.slice(0,2);
+ // A 2D edit can use the previously selected (hidden) Z component.
+ // On re-entering 3D, retain Z if possible and otherwise select the first unused component.
+ if(view3D&&[+axisSelects[0].value,+axisSelects[1].value].includes(+axisSelects[2].value)){
+  axisSelects[2].value=stressLabels.findIndex((_,j)=>!axisSelects.slice(0,2).some(s=>+s.value===j));
+ }
+ for(const select of axisSelects){const used=active.filter(s=>s!==select).map(s=>+s.value);
+  for(const opt of select.options)opt.disabled=used.includes(+opt.value);
+ }
+}
+axisSelects.forEach(select=>select.addEventListener("change",()=>{syncAxisChoices();update()}));
+syncAxisChoices();
+function setCamera(preset){
+ if(preset==="iso"){camera.yaw=-Math.PI/4;camera.pitch=Math.atan(1/Math.sqrt(2))}
+ if(preset==="xy"){camera.yaw=0;camera.pitch=Math.PI/2}
+ if(preset==="xz"){camera.yaw=0;camera.pitch=0}
+ if(preset==="yz"){camera.yaw=Math.PI/2;camera.pitch=0}
+ $("camera3D").value=preset;renderSurface3D();
+}
+function resetCamera(){camera.zoom=1;setCamera("iso")}
+function setSurfaceMode(mode){
+ view3D=mode;
+ for(const [id,on] of [["view2D",!mode],["view3D",mode]]){$(id).classList.toggle("active",on);$(id).setAttribute("aria-pressed",on)}
+  $("stressZControl").hidden=!mode;syncAxisChoices();for(const id of ["cameraControl","displayControl","locusTools","surfaceScope","exportSurface"])$(id).hidden=!mode;
+ $("meshWarning").hidden=true;$("locusCard").classList.toggle("mode3d",mode);
+ $("locus").setAttribute("aria-label",mode?"Rotatable normalized 3D yield stress section. Use arrow keys to rotate and plus or minus to zoom.":"Normalized centered 2D yield locus comparison");
+ update();
+}
+function renderSurface3D(){
+ if(!view3D||!meshes.length)return;
+ const c=$("locus"),rect=c.getBoundingClientRect(),w=Math.max(200,rect.width),h=Math.max(180,rect.height),dpr=Math.min(window.devicePixelRatio||1,2);
+ c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);const ctx=c.getContext("2d");ctx.scale(dpr,dpr);ctx.fillStyle="#fff";ctx.fillRect(0,0,w,h);
+ const indices=activeSpace(),cylinder=isNormalTriple(indices);
+ $("surfaceScope").textContent=cylinder?"Open yield cylinder: the surface extends indefinitely parallel to the hydrostatic axis. Display clipped to mean normal stress p/σRD between −1 and +1; the ends are not yield surfaces.":"3D sections use three selected effective stress components; all others are zero. Axes share the same scale. The full pressure-independent yield surface has five independent deviatoric stress coordinates.";
+ const display=$("display3D").value,shown=display==="both"?[0,1]:display==="original"?[0]:[1];
+ let bound=0,invalid=0;for(const m of meshes)for(const p of m){if(p.every(Number.isFinite))bound=Math.max(bound,Math.hypot(...p));else invalid++}
+ $("meshWarning").hidden=!invalid;$("meshWarning").textContent=invalid?"Some sampled directions have an invalid or zero yield norm. Missing regions are not rendered.":"";
+ if(!(bound>0)){ctx.fillStyle="#923727";ctx.fillText("No valid surface data",20,30);return}
+ const axisLimit=bound*1.12,scale=Math.min(w-80,h-72)/(2*axisLimit)*camera.zoom,cy=Math.cos(camera.yaw),sy=Math.sin(camera.yaw),cp=Math.cos(camera.pitch),sp=Math.sin(camera.pitch);
+ const proj=p=>{const x=cy*p[0]-sy*p[1],y=sy*p[0]+cy*p[1],z=p[2];return [w/2+x*scale,h/2-(z*cp-y*sp)*scale,y*cp+z*sp]};
+ const line=(a,b,color,width=1,dash=[])=>{const u=proj(a),v=proj(b);ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(u[0],u[1]);ctx.lineTo(v[0],v[1]);ctx.stroke()};
+ // Same physical scale along every coordinate. Dotted negative halves of axes.
+ for(let k=0;k<3;k++){const a=[0,0,0],b=[0,0,0];a[k]=-axisLimit;b[k]=axisLimit;line(a,b,"#bac8cf",1,[3,4]);}
+ if(cylinder){const lo=[-HYDRO_LIMIT,-HYDRO_LIMIT,-HYDRO_LIMIT],hi=[HYDRO_LIMIT,HYDRO_LIMIT,HYDRO_LIMIT];line(lo,hi,"#627c91",1.3,[6,4])}
+ const faces=[];
+ for(const n of shown){const m=meshes[n],p=m.map(proj);for(let i=0;i<MESH_LAT;i++)for(let j=0;j<MESH_LON;j++){
+  const ids=[i*MESH_LON+j,i*MESH_LON+(j+1)%MESH_LON,(i+1)*MESH_LON+(j+1)%MESH_LON,(i+1)*MESH_LON+j];
+  if(ids.some(id=>!p[id].every(Number.isFinite)))continue;const q=ids.map(id=>p[id]),depth=q.reduce((v,r)=>v+r[2],0)/4;faces.push({q,depth,n});
+ }}
+ faces.sort((a,b)=>a.depth-b.depth||a.n-b.n);
+ ctx.setLineDash([]);ctx.lineWidth=.45;
+ for(const {q,n} of faces){ctx.beginPath();ctx.moveTo(q[0][0],q[0][1]);for(let k=1;k<q.length;k++)ctx.lineTo(q[k][0],q[k][1]);ctx.closePath();
+  ctx.fillStyle=n===0?"#007d841d":display==="both"?"#be633505":"#be63351d";ctx.fill();ctx.strokeStyle=n===0?"#007d841c":"#be63351c";ctx.stroke();
+ }
+ // Sparse meridians and parallels remain visible on overlapping surfaces.
+ for(const n of shown){const m=meshes[n],color=n?"#be6335b0":"#007d84a8",dash=n?[4,3]:[];
+  for(let i=4;i<MESH_LAT;i+=4)for(let j=0;j<MESH_LON;j++){const a=m[i*MESH_LON+j],b=m[i*MESH_LON+(j+1)%MESH_LON];if(a.every(Number.isFinite)&&b.every(Number.isFinite))line(a,b,color,.9,dash)}
+  for(let j=0;j<MESH_LON;j+=8)for(let i=0;i<MESH_LAT;i++){const a=m[i*MESH_LON+j],b=m[(i+1)*MESH_LON+j];if(a.every(Number.isFinite)&&b.every(Number.isFinite))line(a,b,color,.9,dash)}
+ }
+ ctx.setLineDash([]);ctx.font="12px system-ui";ctx.fillStyle="#344e5c";ctx.textAlign="center";ctx.textBaseline="middle";
+ for(let k=0;k<3;k++){const a=[0,0,0],b=[0,0,0];b[k]=axisLimit;const p=proj(b),origin=proj(a);
+  if(Math.hypot(p[0]-origin[0],p[1]-origin[1])<12)continue;line(a,b,"#617781",1.3);
+  const step=nice(axisLimit/3);for(let t=-Math.floor(axisLimit/step)*step;t<=axisLimit+1e-8;t+=step){if(Math.abs(t)<step/1000)continue;const v=[0,0,0];v[k]=t;const q=proj(v);ctx.fillStyle="#516571";ctx.fillRect(q[0]-1.5,q[1]-1.5,3,3);ctx.fillText(Number(t.toPrecision(3)).toString(),q[0]+(k===2?14:0),q[1]+(k===2?0:12))}
+  ctx.fillStyle="#173746";ctx.font="bold 12px system-ui";ctx.fillText(stressLabels[indices[k]]+"/σRD",Math.max(33,Math.min(w-33,p[0]+(p[0]-origin[0])*.08)),Math.max(12,Math.min(h-12,p[1]+(p[1]-origin[1])*.08-11)));ctx.font="12px system-ui";
+ }
+}
+function zoomSurface(factor){camera.zoom=Math.max(.45,Math.min(3,camera.zoom*factor));renderSurface3D()}
+$("view2D").onclick=()=>setSurfaceMode(false);$("view3D").onclick=()=>setSurfaceMode(true);
+$("display3D").onchange=renderSurface3D;$("camera3D").onchange=()=>setCamera($("camera3D").value);
+$("reset3D").onclick=resetCamera;$("zoomIn3D").onclick=()=>zoomSurface(1.15);$("zoomOut3D").onclick=()=>zoomSurface(1/1.15);
+const surfaceCanvas=$("locus");let drag=null;
+surfaceCanvas.addEventListener("pointerdown",e=>{if(!view3D)return;drag=[e.pointerId,e.clientX,e.clientY];surfaceCanvas.setPointerCapture(e.pointerId)});
+surfaceCanvas.addEventListener("pointermove",e=>{if(!view3D||!drag||drag[0]!==e.pointerId)return;camera.yaw+=(e.clientX-drag[1])*.009;camera.pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,camera.pitch+(e.clientY-drag[2])*.009));drag=[e.pointerId,e.clientX,e.clientY];$("camera3D").value="free";renderSurface3D()});
+for(const event of ["pointerup","pointercancel","lostpointercapture"])surfaceCanvas.addEventListener(event,()=>drag=null);
+surfaceCanvas.addEventListener("wheel",e=>{if(!view3D)return;e.preventDefault();zoomSurface(Math.exp(-e.deltaY*.001))},{passive:false});
+surfaceCanvas.addEventListener("keydown",e=>{if(!view3D)return;const d={ArrowLeft:[-.10,0],ArrowRight:[.10,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]}[e.key];if(d){e.preventDefault();camera.yaw+=d[0];camera.pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,camera.pitch+d[1]));$("camera3D").value="free";renderSurface3D()}else if(["+","=","-"].includes(e.key)){e.preventDefault();zoomSurface(e.key==="-"?1/1.15:1.15)}});
+$("exportSurface").onclick=()=>{const ix=activeSpace(),e=$("state").value==="initial"?0:+$("ep").value;csv("yield_surface_3d.csv",[["material",material.name],["coordinates","centered effective stress / common RD yield stress"],["reference_MPa",radius(material,e,axes[0])],["geometry",isNormalTriple(ix)?"open cylinder; mean stress clipped to ±1, no physical hydrostatic limit":"closed radial section"],["set",isNormalTriple(ix)?"hydrostatic_index":"latitude_index","longitude_index",...ix.map(i=>stressLabels[i]+"/sigmaRD")],...meshes.flatMap((m,n)=>m.map((v,i)=>[n?"converted":"original",Math.floor(i/MESH_LON),i%MESH_LON,...v.map(x=>Number.isFinite(x)?x:"")]))])};
+let diagnosticKey="",diagnoses=[];
+function renderDiagnostics(){
+ const forced=$("isotropy").checked,key=JSON.stringify([[material.model,material.p],forced?[converted.model,converted.p]:null]);
+ if(key!==diagnosticKey){const original=assessAdmissibility(material);diagnoses=[original,forced?assessAdmissibility(converted):original];diagnosticKey=key}
+ const same=JSON.stringify(diagnoses[0])===JSON.stringify(diagnoses[1]);
+ $("admissibility").innerHTML=(same?[[diagnoses[0],"Original & converted"]]:diagnoses.map((d,i)=>[d,i?"Converted":"Original"])).map(([d,label])=>{
+  const messages=[...d.issues,...d.warn],state=d.issues.length?"Violation detected":d.warn.length?"Review required":"No violation detected in samples";
+  return '<div class="diagnostic-result '+(d.issues.length?"bad":d.warn.length?"caution":"")+'"><strong>'+label+' · '+state+'</strong>'+(messages.length?'<ul>'+messages.map(x=>'<li>'+x+'</li>').join("")+'</ul>':"")+'</div>';
+ }).join("");
+}
+function update(){
+ const wrong=$("isotropy").checked,e=+$("ep").value,s=Math.sqrt(K),es=s*e;
+ $("kNumber").value=Number(K.toPrecision(8));$("kSlider").value=Math.min(3,Math.max(.05,K));$("kSlider").disabled=$("normalization").value!=="manual";$("kNumber").disabled=$("normalization").value!=="manual";
+ $("epVal").textContent=format(e,3);$("eStar").textContent=format(es,5);
+ converted=scaleModel(material,K,wrong);renderDiagnostics();
+ Object.entries(converted.p).forEach(([k,v])=>{if($("v_p_"+k))$("v_p_"+k).textContent=format(v,5)});
+ Object.entries(converted.h).forEach(([k,v])=>{if($("v_h_"+k))$("v_h_"+k).textContent=format(v,5)});
+ if(material.law==="swift"){$("e0a").textContent=format(eps0(material),6);$("e0b").textContent=format(eps0(converted),6)}
+ let error=maxDeviation(material,converted),work=W(material,e),work2=W(converted,es),shear=radius(material,0,axes[3]),shear2=radius(converted,0,axes[3]);
+ if(material.h.Y0<=0||material.h.CX<0||material.h.XSat<0||(material.law==="swift"&&(material.h.C<=0||material.h.n<=0))||(material.law==="voce"&&(material.h.CY<=0||material.h.RSat<0))||!Number.isFinite(work)||!Number.isFinite(error)){error=NaN}
+ $("metricError").textContent=Number.isFinite(error)?(error*100<1e-8?"< 10⁻⁸ %":format(error*100,4)+"%"):"Invalid";
+ $("metricWork").textContent=format(work,2)+" MPa";$("workDelta").textContent="Converted: "+format(work2,2)+" MPa";
+ $("metricShear").textContent=format(shear2,2)+" MPa";$("shearDelta").textContent="Original: "+format(shear,2)+" MPa";
+ let status=$("validation");status.className="status "+(!Number.isFinite(error)?"error":error>1e-8?"warn":"");
+ status.textContent=!Number.isFinite(error)?"Invalid parameters or non-positive yield norm in sampled directions. Review the inputs.":error>1e-8?"Physical equivalence not preserved — the imposed out-of-plane convention changes some yield stresses.":"Physical equivalence preserved within numerical precision in sampled directions.";
+ let pe=$("state").value==="initial"?0:e,plane=activePlane(),[lo,ls]=normalizedLoci(material,converted,pe,s*pe,plane);
+ const [,,lx,ly]=plane,ref=radius(material,pe,axes[0]);$("planeNote").textContent="Dimensionless · common σRD = "+format(ref,2)+" MPa";
+ const points=Array.from({length:151},(_,i)=>.3*i/150), hardA=points.map(t=>[t,Y(material,t)]),hardB=points.map(t=>[s*t,Y(converted,s*t)]),backA=points.map(t=>[t,X(material,t)]),backB=points.map(t=>[s*t,X(converted,s*t)]);
+ const dir=uni(+$("direction").value),qa=norm(material.model,material.p,dir),qb=norm(converted.model,converted.p,dir);
+ const phyA=points.map(t=>[t*qa,(Y(material,t)+X(material,t))/qa]),phyB=points.map(t=>[s*t*qb,(Y(converted,s*t)+X(converted,s*t))/qb]);
+ directionData=[directional(material,pe),directional(converted,s*pe)];
+ const curves=key=>directionData.map((set,n)=>{const poles=key==="r"?diagnoses[n].pole:key==="sigma"?diagnoses[n].sigmaPole:diagnoses[n].tauPole;const result=[];for(let i=0;i<set.length;i++){const d=set[i];if(i&&poles.some(p=>p>=set[i-1].a&&p<=d.a))result.push([NaN,NaN]);result.push([d.a,d[key]])}return result});
+ pointsData={locus:[lo,ls],hardening:[hardA,hardB],backstress:[backA,backB],physical:[phyA,phyB],sigmaAlpha:curves("sigma"),tauAlpha:curves("tau"),rAlpha:curves("r")};
+ drawChart("sigmaAlpha",pointsData.sigmaAlpha,{xlabel:"α (°)",ylabel:"σ (MPa)",angle:true});
+ drawChart("tauAlpha",pointsData.tauAlpha,{xlabel:"α (°)",ylabel:"τ (MPa)",angle:true});
+ drawChart("rAlpha",pointsData.rAlpha,{xlabel:"α (°)",ylabel:"r (–)",angle:true});
+ $("rWarning").textContent=directionData.flat().some(d=>!Number.isFinite(d.r)||d.r<0)?"Some r-values are negative or undefined. Check the associated flow response and material parameters.":"σ and τ use the selected centered yield-surface state. r is computed from the associated flow gradient in uniaxial tension.";
+
+ if(view3D){const ix=activeSpace(),key=JSON.stringify([material,converted,pe,ix]);if(key!==lastSurfaceKey){meshes=normalizedMeshes(material,converted,pe,s*pe,ix);lastSurfaceKey=key}renderSurface3D()}else drawChart("locus",pointsData.locus,{xlabel:lx+"/σRD",ylabel:ly+"/σRD",square:true});
+ drawChart("hardening",pointsData.hardening,{xlabel:"Equivalent plastic strain",ylabel:"Y (MPa)",origin:true,markers:[[e,Y(material,e)],[es,Y(converted,es)]]});
+ drawChart("backstress",pointsData.backstress,{xlabel:"Equivalent plastic strain",ylabel:"Back stress (MPa)",origin:true,markers:[[e,X(material,e)],[es,X(converted,es)]]});
+ drawChart("physical",pointsData.physical,{xlabel:"Axial plastic strain",ylabel:"Axial stress (MPa)",origin:true,markers:[[e*qa,(Y(material,e)+X(material,e))/qa],[es*qb,(Y(converted,es)+X(converted,es))/qb]]});
+ currentRows=[["Equivalent plastic strain",e,es],["Equivalent yield stress (MPa)",Y(material,e),Y(converted,es)],["Equivalent back stress (MPa)",X(material,e),X(converted,es)],["Effective plastic work density (MPa)",work,work2],...["RD","TD","ND","yz shear","xz shear","xy shear"].map((x,i)=>[x+" yield stress (MPa)",radius(material,e,axes[i]),radius(converted,es,axes[i])]),["45° tension yield stress (MPa)",radius(material,e,uni(45)),radius(converted,es,uni(45))]];
+ $("verify").innerHTML=currentRows.map(([name,a,b])=>'<tr><td>'+name+'</td><td>'+format(a,5)+'</td><td>'+format(b,5)+'</td><td>'+((a===0&&b===0)?"0.0000%":format((b/a-1)*100,4)+"%")+'</td></tr>').join("");
+}
+function csv(name,rows){const b=new Blob([rows.map(r=>r.join(";")).join("\n")],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(b);const link=document.createElement("a");link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+$("exportParams").onclick=()=>csv("equivalent_parameters.csv",[["Material",material.name],["Configuration",modelMode],["Parameter origin",modelSource||"Table 1"],["Model",names[material.model]],["Hardening",material.law],["Kinematic",material.kin],["K",K],["forced_out_of_plane", $("isotropy").checked],...diagnoses.flatMap((d,i)=>[[i?"converted_diagnostic":"original_diagnostic",d.issues.concat(d.warn).join(" | ")||"No violation detected in samples"]]),["group","parameter","original","converted"],...["p","h"].flatMap(g=>Object.entries(material[g]).map(([k,v])=>[g,k,v,converted[g][k]])),...(material.law==="swift"?[["h","epsilon0",eps0(material),eps0(converted)]]:[])]);
+$("exportCurves").onclick=()=>csv("equivalence_curves.csv",[["Material",material.name],["K",K],["plane",activePlane().slice(2).join(" – ")],["view",view3D?"3D (2D locus in this file; use dedicated 3D CSV)":"2D"],["state",$("state").value],["locus_coordinates","centered effective stress / common original RD yield stress; dimensionless"],["locus_reference_MPa",radius(material,$("state").value==="initial"?0:+$("ep").value,axes[0])],["curve","set","x","y"],...Object.entries(pointsData).flatMap(([name,sets])=>sets.flatMap((points,i)=>points.map(p=>[name,i?"converted":"original",...p])))]);
+document.querySelectorAll("[data-png]").forEach(b=>b.onclick=()=>{const a=document.createElement("a");a.href=$(b.dataset.png).toDataURL("image/png");a.download=b.dataset.png+".png";a.click()});
+$("exportDirectional").onclick=()=>csv("directional_properties.csv",[["Material preset",material.name],["Configuration",modelMode],["Parameter origin",modelSource||"Table 1"],["Yield criterion",names[material.model]],["Isotropic law",material.law],["Kinematic law",material.kin],["K",K],["State",$("state").value],["alpha_deg","sigma_original_MPa","sigma_converted_MPa","tau_original_MPa","tau_converted_MPa","r_original","r_converted"],...directionData[0].map((d,i)=>[d.a,d.sigma,directionData[1][i].sigma,d.tau,directionData[1][i].tau,Number.isFinite(d.r)?d.r:"",Number.isFinite(directionData[1][i].r)?directionData[1][i].r:""])]);
+$("referenceMode").onclick=()=>{if(modelMode!=="reference")loadPreset()};
+$("customMode").onclick=()=>{if(modelMode!=="custom")enterCustom()};
+$("customize").onclick=()=>enterCustom();$("setMises").onclick=()=>resetAnisotropy(false);$("randomize").onclick=()=>resetAnisotropy(true);
+$("material").onchange=loadPreset;$("yieldModel").onchange=changeYield;$("hardLaw").onchange=changeHardening;$("kinLaw").onchange=changeKin;$("normalization").onchange=applyNormalization;
+$("kSlider").oninput=()=>{K=+$("kSlider").value;update()};
+$("kNumber").onchange=()=>{const k=$("kNumber").valueAsNumber;if(Number.isFinite(k)&&k>0&&k<=10)K=k;update()};
+["isotropy","ep","state","direction"].forEach(id=>$(id).addEventListener(id==="ep"?"input":"change",update));
+$("reset").onclick=()=>{$("normalization").value="manual";K=.5;$("isotropy").checked=false;$("ep").value=.1;$("state").value="initial";axisSelects.forEach((s,k)=>s.value=[0,1,5][k]);$("direction").value=0;$("display3D").value="both";resetCamera();setSurfaceMode(false);loadPreset()};
+window.addEventListener("resize",()=>requestAnimationFrame(update));loadPreset();
+</script>
+</body></html>
